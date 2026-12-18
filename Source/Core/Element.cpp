@@ -2594,7 +2594,7 @@ ElementAnimationList::iterator Element::StartAnimation(PropertyId property_id, c
 
 	if (it != animations.end())
 	{
-		const bool allow_overwriting_animation = !initiated_by_animation_property;
+		const bool allow_overwriting_animation = !initiated_by_animation_property || it->IsTransition();
 		if (!allow_overwriting_animation)
 		{
 			Log::Message(Log::LT_WARNING,
